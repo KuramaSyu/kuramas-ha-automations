@@ -1,0 +1,19 @@
+# So ist das Dashboard "Nebel" in Home Assistant aktuell eingerichtet.
+# Die Custom Card ist als Inline-Modul-Ressource registriert – es ist keine
+# Datei unter /config/www/ nötig.
+type: custom:nebel-vorhersage-card
+title: Nebelrisiko
+weather_entity: weather.forecast_home   # aktuell met.no (ohne fog_probability -> berechneter Index)
+location_entity: person.paul            # Ort wird aus Pauls Standort ermittelt
+# place_name: Dresden                  # optional: Ortsnamen fest setzen (überspringt Reverse-Geocoding)
+hours: 24
+threshold: 40
+grid_options:
+  columns: full
+
+# Wenn du später die DWD-Integration (fl550/dwd_weather) installierst:
+# weather_entity: weather.dwd_wetter_dresden
+# fog_probability_entity: sensor.fog_probability_dresden
+# visibility_entity: sensor.visibility_dresden
+# dew_point_entity: sensor.dew_point_dresden
+# temperature_entity: sensor.temperature_dresden
